@@ -1,24 +1,81 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Herosection from "./components/herosection";
+import Footer from "./components/footer";
+import Productspage from "./pages/Productspage";
+import Mensproduct from "./pages/Menproducts";
+import Womenproduct from "./pages/Womenproducts";
+import Login from "./pages/login";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Navbar />
+      <Routes>
+        {/* Home/Landing Page */}
+        <Route
+          path="/"
+          element={
+            <>
+              <Herosection />
+              <Footer />
+            </>
+          }
+        />
+
+        {/* Products Page */}
+        <Route
+          path="/productspage"
+          element={
+            <>
+              <Productspage />
+              <Footer />
+            </>
+          }
+        />
+
+        {/* Women Products */}
+        <Route
+          path="/products/women"
+          element={
+            <>
+              <Womenproduct />
+              <Footer />
+            </>
+          }
+        />
+
+        {/* Men Products */}
+        <Route
+          path="/products/mens"
+          element={
+            <>
+              <Mensproduct />
+              <Footer />
+            </>
+          }
+        />
+           <Route
+          path="/products/womens"
+          element={
+            <>
+              <Womenproduct />
+              <Footer />
+            </>
+          }
+        />
+
+        <Route
+          path="/login"
+          element={
+            <>
+              <Login />
+              <Footer />
+            </>
+          }
+        />
+      </Routes>
+    </>
   );
 }
 
