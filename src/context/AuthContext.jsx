@@ -97,7 +97,7 @@ export function AuthProvider({ children }) {
     // Navigate based on role
     if (newUser.role === "admin") navigate("/admin");
     else navigate("/");
-
+   
     return { success: true, user: newUser };
   };
 
@@ -116,7 +116,7 @@ export function AuthProvider({ children }) {
     setUser(null);
     localStorage.removeItem("user");
     navigate("/");
-
+    
     setShowLogoutConfirm(false);
   };
 

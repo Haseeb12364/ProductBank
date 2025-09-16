@@ -36,15 +36,15 @@ export default function MenProducts() {
   if (loading) return <p className="text-center text-lg mt-10">Loading...</p>;
 
   return (
-    <div className="max-w-7xl mx-auto p-6">
-      <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">
-        👔 Men’s Products
+    <div className="mt-12 max-w-7xl mx-auto p-6">
+      <h2 className="text-3xl mt-12 font-bold text-center mb-6 text-gray-800">
+         Men’s Products
       </h2>
 
-      {/* ✅ Mobile View: horizontal rows by category */}
-      <div className="sm:hidden">
+      
+      <div className="  sm:hidden">
         {Object.entries(categories).map(([category, items]) => (
-          <div key={category} className="mb-10">
+          <div key={category} className="mb-10 mt-4">
             <h3 className="text-xl font-semibold text-gray-800 mb-3">{category}</h3>
             <div className="flex gap-4 overflow-x-auto pb-4">
               {items.map((p) => (
@@ -68,8 +68,7 @@ export default function MenProducts() {
           </div>
         ))}
       </div>
-
-      {/* ✅ Desktop View: one big grid with all products */}
+      
       <div className="hidden sm:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {allProducts.map((p) => (
           <div

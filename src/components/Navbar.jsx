@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { useAuth } from "../context/AuthContext"; // ✅ Auth hook
+import { useAuth } from "../context/AuthContext"; 
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,7 +22,7 @@ export default function Navbar() {
             <Link to="/" className="hover:text-indigo-500">Home</Link>
 
             <div className="relative group">
-              <span className="cursor-pointer hover:text-indigo-500">
+              <span className="cursor-pointer font-semibold">
                 Products ▾
               </span>
               <ul className="absolute hidden group-hover:block bg-white shadow-md mt-2 rounded-md w-40">
@@ -59,7 +59,7 @@ export default function Navbar() {
               </span>
             </Link>
 
-            {/* ✅ Profile Icon or Login */}
+        
             {user ? (
               <div className="relative group">
                 {/* Profile Avatar */}
@@ -88,7 +88,7 @@ export default function Navbar() {
             {/* Mobile Hamburger */}
             <button
               className="md:hidden text-2xl"
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={() => setIsOpen(!isOpen) }
             >
               ☰
             </button>
@@ -97,7 +97,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-      {isOpen && (
+      {isOpen && (  
         <div className="md:hidden bg-white shadow-md">
           <ul className="flex flex-col space-y-2 px-4 py-2">
             <li><Link to="/" onClick={() => setIsOpen(false)}>Home</Link></li>

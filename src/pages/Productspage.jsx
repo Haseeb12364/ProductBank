@@ -75,7 +75,7 @@ export default function Productspage() {
         <div key={category} className="mb-12">
           <h2 className="text-2xl font-semibold mb-4">{category}</h2>
 
-          {/* ✅ Each category scrolls independently */}
+      
           <div className="flex gap-6 overflow-x-auto pb-4">
             {items.map((p) => (
               <div
@@ -89,8 +89,8 @@ export default function Productspage() {
                 />
                 <h3 className="text-md font-medium line-clamp-2">{p.title}</h3>
                 <p className="text-blue-600 font-bold mt-2">${p.price}</p>
-                <button className="mt-auto bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition">
-                  Add to Cart
+                <button  className="mt-auto bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition">
+                  Add to Cart  
                 </button>
               </div>
             ))}
