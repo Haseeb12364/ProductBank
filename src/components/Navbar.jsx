@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { useAuth } from "../context/AuthContext"; 
+import { useAuth } from "../context/AuthContext";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,8 +38,50 @@ export default function Navbar() {
                 <li className="px-4 py-2 hover:bg-gray-100">
                   <Link to="/products/home">Home Equipments</Link>
                 </li>
+
+                {/* Electronics with Sub-Dropdown */}
+                <li className="relative hover:bg-gray-100 group/electronics">
+                  <button className="w-full text-left px-4 py-2">
+                    Electronics ▸
+                  </button>
+                  <ul className="absolute left-full top-0 hidden group-hover/electronics:block bg-white shadow-lg rounded w-52">
+                    <li>
+                      <Link
+                        to="/electronics/laptops"
+                        className="block px-4 py-2 hover:bg-gray-100"
+                      >
+                        Laptops
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        to="/electronics/mobiles"
+                        className="block px-4 py-2 hover:bg-gray-100"
+                      >
+                        Mobile Phones
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        to="/electronics/accessories"
+                        className="block px-4 py-2 hover:bg-gray-100"
+                      >
+                        Mobile Accessories
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        to="/electronics/speakers"
+                        className="block px-4 py-2 hover:bg-gray-100"
+                      >
+                        Speakers & Bluetooth
+                      </Link>
+                    </li>
+                  </ul>
+                </li>
               </ul>
             </div>
+
 
             <Link to="/deals" className="hover:text-indigo-500">Deals</Link>
             <Link to="/contact" className="hover:text-indigo-500">Contact</Link>
@@ -59,7 +101,7 @@ export default function Navbar() {
               </span>
             </Link>
 
-        
+
             {user ? (
               <div className="relative group">
                 {/* Profile Avatar */}
@@ -88,7 +130,7 @@ export default function Navbar() {
             {/* Mobile Hamburger */}
             <button
               className="md:hidden text-2xl"
-              onClick={() => setIsOpen(!isOpen) }
+              onClick={() => setIsOpen(!isOpen)}
             >
               ☰
             </button>
@@ -97,7 +139,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-      {isOpen && (  
+      {isOpen && (
         <div className="md:hidden bg-white shadow-md">
           <ul className="flex flex-col space-y-2 px-4 py-2">
             <li><Link to="/" onClick={() => setIsOpen(false)}>Home</Link></li>

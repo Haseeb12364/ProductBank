@@ -34,8 +34,8 @@ export default function Productspage() {
           fetch("https://dummyjson.com/products/category/smartphones").then((res) => res.json()),
           fetch("https://dummyjson.com/products/category/laptops").then((res) => res.json()),
 
-          fetch("https://fakestoreapi.com/products/category/jewelery").then((res) => res.json()), // kids/toys placeholder
-          fetch("https://fakestoreapi.com/products/category/men's clothing").then((res) => res.json()), // garments
+          fetch("https://fakestoreapi.com/products/category/jewelery").then((res) => res.json()),
+          fetch("https://fakestoreapi.com/products/category/men's clothing").then((res) => res.json()),
         ]);
 
         setCategories({
@@ -65,38 +65,106 @@ export default function Productspage() {
     fetchProducts();
   }, []);
 
-  if (loading) return <p className="text-center py-10">Loading products...</p>;
+  // ✅ Merge all products for desktop
+  const allProducts = Object.values(categories).flat();
 
   return (
-    <div className="mt-12 px-4 md:px-8 lg:px-16 py-8">
-      <h1 className=" text-3xl font-bold text-center mb-12">🛒 All Products</h1>
+    <div className="flex flex-col min-h-screen">
+      <main className="flex-grow mt-12 px-4 md:px-8 lg:px-16 py-8">
+        <h1 className=" text-3xl font-bold text-center mb-12">🛒 All Products</h1>
 
-      {Object.entries(categories).map(([category, items]) => (
-        <div key={category} className="mb-12">
-          <h2 className="text-2xl font-semibold mb-4">{category}</h2>
+        {loading ? (
+          <>
+            {/* ✅ Skeleton loader for desktop grid */}
+            <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-6">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="border rounded-xl p-4 shadow flex flex-col animate-pulse"
+                >
+                  <div className="h-40 bg-gray-200 rounded mb-4"></div>
+                  <div className="h-4 bg-gray-200 rounded mb-2"></div>
+                  <div className="h-4 bg-gray-200 rounded w-1/2 mb-4"></div>
+                  <div className="h-10 bg-gray-200 rounded mt-auto"></div>
+                </div>
+              ))}
+            </div>
 
-      
-          <div className="flex gap-6 overflow-x-auto pb-4">
-            {items.map((p) => (
-              <div
-                key={p.id}
-                className="min-w-[200px] border rounded-xl p-4 shadow hover:shadow-lg transition flex flex-col"
-              >
-                <img
-                  src={p.image || p.thumbnail}
-                  alt={p.title}
-                  className="h-40 object-contain mb-4 mx-auto"
-                />
-                <h3 className="text-md font-medium line-clamp-2">{p.title}</h3>
-                <p className="text-blue-600 font-bold mt-2">${p.price}</p>
-                <button  className="mt-auto bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition">
-                  Add to Cart  
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
+            {/* ✅ Skeleton loader for mobile (categories with scroll) */}
+            <div className="md:hidden">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className="mb-12">
+                  <h2 className="text-2xl font-semibold mb-4 bg-gray-200 h-6 w-48 rounded animate-pulse"></h2>
+                  <div className="flex gap-6 overflow-x-auto pb-4">
+                    {Array.from({ length: 4 }).map((_, j) => (
+                      <div
+                        key={j}
+                        className="min-w-[200px] border rounded-xl p-4 shadow flex flex-col animate-pulse"
+                      >
+                        <div className="h-40 bg-gray-200 rounded mb-4"></div>
+                        <div className="h-4 bg-gray-200 rounded mb-2"></div>
+                        <div className="h-4 bg-gray-200 rounded w-1/2 mb-4"></div>
+                        <div className="h-10 bg-gray-200 rounded mt-auto"></div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            {/* ✅ Desktop → merged grid */}
+            <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-6">
+              {allProducts.map((p) => (
+                <div
+                  key={p.id}
+                  className="border rounded-xl p-4 shadow hover:shadow-lg transition flex flex-col"
+                >
+                  <img
+                    src={p.image || p.thumbnail}
+                    alt={p.title}
+                    className="h-40 object-contain mb-4 mx-auto"
+                  />
+                  <h3 className="text-md font-medium line-clamp-2">{p.title}</h3>
+                  <p className="text-blue-600 font-bold mt-2">${p.price}</p>
+                  <button className="mt-auto bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition">
+                    Add to Cart
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            {/* ✅ Mobile → categories with scroll */}
+            <div className="md:hidden">
+              {Object.entries(categories).map(([category, items]) => (
+                <div key={category} className="mb-12">
+                  <h2 className="text-xl font-semibold mb-4">{category}</h2>
+                  <div className="flex gap-6 overflow-x-auto pb-4">
+                    {items.map((p) => (
+                      <div
+                        key={p.id}
+                        className="min-w-[200px] border rounded-xl p-4 shadow flex flex-col"
+                      >
+                        <img
+                          src={p.image || p.thumbnail}
+                          alt={p.title}
+                          className="h-40 object-contain mb-4 mx-auto"
+                        />
+                        <h3 className="text-md font-medium line-clamp-2">{p.title}</h3>
+                        <p className="text-blue-600 font-bold mt-2">${p.price}</p>
+                        <button className="mt-auto bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition">
+                          Add to Cart
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </main>
     </div>
   );
 }

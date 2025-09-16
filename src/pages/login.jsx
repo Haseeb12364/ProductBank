@@ -24,7 +24,7 @@ export default function Login() {
     }
 
     if (res?.email) {
-      navigate("/"); // ✅ redirect to home after login
+      navigate("/"); 
     }
   };
 
