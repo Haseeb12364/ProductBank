@@ -97,8 +97,8 @@ export default function Navbar() {
             {/* Auth Section */}
             {user ? (
               <div className="relative group">
-                <button className="w-8 h-8 rounded-full bg-indigo-500 text-white flex items-center justify-center">
-                  👤
+              <button className="w-8 h-12 rounded-full ml-8 text-white flex items-center justify-center">
+                  <img src="/user.png" alt="" />
                 </button>
                 <div className="absolute right-0 mt-2 w-28 bg-white shadow-md rounded-md hidden group-hover:block transition">
                   <button
