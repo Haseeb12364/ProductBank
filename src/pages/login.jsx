@@ -29,11 +29,12 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-      <div className="w-full max-w-md bg-white shadow-xl rounded-3xl p-8 space-y-6 ">
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 ">
+      <div className="w-full max-w-md bg-white shadow-xl rounded-3xl p-8 space-y-6 mt-16  ">
         {/* Logo / Heading */}
         <div className="text-center">
-          <h1 className="text-2xl font-bold bg-gradient-to-r from-gray-500 via-black to-indigo-500 text-transparent bg-clip-text">🛒 ProductsBank</h1>
+          {/* <h1 className="text-2xl font-bold bg-gradient-to-r from-gray-500 via-black to-indigo-500 text-transparent bg-clip-text">🛒 ProductsBank</h1> */}
+          <img src="/logo.png" className="h-14 p-2 ml-16" alt="" />
           <p className="text-gray-700 mt-4 text-sm">Login to continue shopping</p>
         </div>
 
@@ -76,7 +77,7 @@ export default function Login() {
         {/* Login Button */}
         <button  
           onClick={handleLogin}
-          className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-lg shadow-md transition"
+          className="w-full bg-blue-400 hover:bg-blue-600 text-white font-semibold py-3 rounded-lg shadow-md transition"
         >
           
           Log In

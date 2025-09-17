@@ -178,7 +178,7 @@ h1{
 
 .footer {
   margin-top: 70px;
-  background: linear-gradient(135deg, #1e293b, #0f172a);
+  background: linear-gradient(135deg, #1e293b, #0f172b);
   /* grayish blue gradient */
   color: #fff;
   padding: 40px 20px 20px;
@@ -190,21 +190,21 @@ h1{
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 30px;
   max-width: 1200px;
-  margin: auto;
+  margin: auto; 
 }
 
-.footer-section h2.logo {
+/* .footer-section h2.logo {
   font-size: 1.8rem;
   font-weight: 700;
   color: #3845f8;
   /* accent blue */
-  margin-bottom: 10px;
-}
+  /* margin-bottom: 10px; */
+
 
 .footer-section h3 {
   font-size: 1.2rem;
   margin-bottom: 15px;
-  color: #facc15;
+  color: #3778f1;
   /* gold highlight */
 }
 
@@ -248,7 +248,7 @@ h1{
 }
 
 .newsletter button {
-  background: #4b38f9;
+  background: #1085bb;
   color: #fff;
   border: none;
   padding: 10px 14px;

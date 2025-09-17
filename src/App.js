@@ -6,6 +6,7 @@ import Productspage from "./pages/Productspage";
 import Mensproduct from "./pages/Menproducts";
 import Womenproduct from "./pages/Womenproducts";
 import Login from "./pages/login";
+import OrdersPage from "./pages/OrdersPage"; // ✅ new import
 
 function App() {
   return (
@@ -55,7 +56,9 @@ function App() {
             </>
           }
         />
-           <Route
+
+        {/* Duplicate Women Products (probably remove this one if not needed) */}
+        <Route
           path="/products/womens"
           element={
             <>
@@ -65,11 +68,23 @@ function App() {
           }
         />
 
+        {/* Login */}
         <Route
           path="/login"
           element={
             <>
               <Login />
+              <Footer />
+            </>
+          }
+        />
+
+        {/* ✅ Orders Page */}
+        <Route
+          path="/ordersPage"
+          element={
+            <>
+              <OrdersPage />
               <Footer />
             </>
           }

@@ -1,8 +1,13 @@
 import React, { useEffect, useState } from "react";
+import { useCart } from "../context/CartContext";
+
+import CartModal from "../components/CartModal"; 
 
 export default function Productspage() {
   const [categories, setCategories] = useState({});
   const [loading, setLoading] = useState(true);
+  const { addToCart } = useCart(); // ✅ use cart context
+ const [isOpen, setIsOpen] = useState(false); // Cart modal state
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -153,9 +158,15 @@ export default function Productspage() {
                         />
                         <h3 className="text-md font-medium line-clamp-2">{p.title}</h3>
                         <p className="text-blue-600 font-bold mt-2">${p.price}</p>
-                        <button className="mt-auto bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition">
-                          Add to Cart
-                        </button>
+                           <button
+                      onClick={() => {
+                        addToCart(p);
+                        setIsOpen(true); 
+                      }}
+                      className="mt-3 px-4 py-2 bg-indigo-500 text-white rounded-lg hover:bg-indigo-600 transition"
+                    >
+                      Order Now
+                    </button>
                       </div>
                     ))}
                   </div>

@@ -10,7 +10,9 @@ export default function Footer() {
 
           {/* Logo & About */}
           <div className="footer-section">
-            <h2 className="logo">🛒 ProductsBank</h2>
+            {/* <h2 className="logo">🛒 ProductsBank</h2> */}
+                        <img src="/footer.png" className="h-14  mb-4" alt="" />
+
             <p>
               Your one-stop online shopping destination.
               Best deals, fast delivery, and top-notch service.
@@ -44,7 +46,7 @@ export default function Footer() {
             <h3>Stay Updated</h3>
             <form className="newsletter">
               <input type="email" placeholder="Enter your email" />
-              <button type="submit">Subscribe</button>
+              <button className="bg-blue-400" type="submit">  Subscribe</button>
             </form>
           </div>
 
